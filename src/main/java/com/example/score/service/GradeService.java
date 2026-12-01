@@ -37,7 +37,7 @@ import java.util.Map;
  * 一次保存整班成绩、统计平均分/及格率、校验学号是否重复、删除课程前检查有没有成绩。
  * 它自己不直接写 SQL，而是调用 DAO 层去读写数据库；Servlet 只负责接收请求和跳转页面。</p>
  *
- * <p>分层关系：JSP 页面 → Servlet 控制器 → GradeService 业务层 → DAO 数据访问层 → H2 数据库。</p>
+ * <p>分层关系：JSP 页面 → Servlet 控制器 → GradeService 业务层 → DAO 数据访问层 → MySQL 数据库。</p>
  */
 public class GradeService {
     /** 班级数据访问对象 */

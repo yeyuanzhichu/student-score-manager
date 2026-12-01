@@ -1,6 +1,6 @@
 # 班级学生成绩管理系统（JavaEE8）
 
-一个基于 **JavaEE8（`javax.servlet`）+ JSP + JSTL 1.2 + JDBC + MySQL 8** 的网页成绩管理系统，
+一个基于 **JavaEE8（`javax.servlet`）+ JSP + JSTL 1.2 + JDBC + MySQL 8 + Tomcat 9.0.124** 的网页成绩管理系统，
 用于课程设计，覆盖需求：
 
 - 教师录入 / 修改成绩
@@ -14,11 +14,11 @@
 | 层次 | 技术 |
 |---|---|
 | 前端 | JSP + JSTL 1.2 + 原生 CSS / JavaScript（无外部 CDN 依赖） |
-| 后端 | `javax.servlet` 4.0、JSP 2.3（**Tomcat 9.0.x**） |
+| 后端 | `javax.servlet` 4.0、JSP 2.3（**Tomcat 9.0.124**） |
 | 数据访问 | JDBC，全部使用 `PreparedStatement` 防止 SQL 注入 |
-| 数据库 | **MySQL 8**，库名 `student_score`，启动时自动建表并生成演示数据 |
+| 数据库 | **MySQL 8.4.13**，库名 `student_score`，启动时自动建表并生成演示数据 |
 | 安全 | BCrypt 密码哈希、Session 登录、角色过滤器 |
-| 运行环境 | **JDK 11**、Maven 3.8+ |
+| 运行环境 | **JDK 11.0.33**、Maven 3.9.12 |
 
 > 本项目**不使用** Jakarta EE 9+，**不使用** Tomcat 10+，代码中不出现 `jakarta.*` 包名。
 

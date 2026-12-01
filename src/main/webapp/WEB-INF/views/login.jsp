@@ -67,7 +67,7 @@
         <button type="button" class="demo-btn" data-account="2024010101" data-password="123456">学生登录</button>
       </div>
     </div>
-    <div class="login-foot">Java EE 课程设计 · Jakarta Servlet + JSP + H2</div>
+    <div class="login-foot">Java EE 8 课程设计 · Servlet + JSP + MySQL 8</div>
   </main>
 </div>
 <script src="${ctx}/assets/js/app.js"></script>

@@ -1,6 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <c:set var="pageTitle" value="${mode eq 'create' ? '新增学生' : '编辑学生'}"/>
 <c:set var="pageSubtitle" value="${mode eq 'create' ? '创建学生档案并生成登录账号' : '修改学生档案信息'}"/>
 <c:set var="activeNav" value="/teacher/students"/>

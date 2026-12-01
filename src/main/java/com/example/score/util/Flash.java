@@ -1,6 +1,6 @@
 package com.example.score.util;
 
-import jakarta.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletRequest;
 
 public final class Flash {
     private Flash() {

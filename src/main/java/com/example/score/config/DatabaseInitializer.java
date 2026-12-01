@@ -15,8 +15,6 @@ import java.util.List;
 import java.util.Random;
 import java.util.logging.Logger;
 
-import org.h2.tools.RunScript;
-
 /**
  * 首次启动时创建表结构，并生成一套可直接演示的班级、学生、课程与成绩数据。
  */
@@ -54,15 +52,8 @@ public final class DatabaseInitializer {
      */
     public static synchronized void initialize() {
         try (Connection connection = Database.getConnection()) {
-            // 从 classpath 读取建表脚本并执行
-            try (Reader schema = new InputStreamReader(
-                    DatabaseInitializer.class.getResourceAsStream("/db/schema.sql"),
-                    StandardCharsets.UTF_8)) {
-                if (schema == null) {
-                    throw new IllegalStateException("找不到数据库结构文件 /db/schema.sql");
-                }
-                RunScript.execute(connection, schema);
-            }
+            // 执行 MySQL 建表脚本（按分号拆分语句，逐条执行）
+            executeSqlScript(connection, "/db/schema.sql");
 
             // 只有空库才灌演示数据；事务保证要么全成功、要么全失败
             if (isEmpty(connection)) {
@@ -78,9 +69,51 @@ public final class DatabaseInitializer {
                     connection.setAutoCommit(true);
                 }
             }
-            LOG.info("成绩数据库已就绪: " + Database.databasePath());
+            LOG.info("成绩数据库已就绪: " + Database.url());
         } catch (Exception e) {
             throw new IllegalStateException("数据库初始化失败: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * 读取 classpath 下的 SQL 脚本，去掉注释后按分号拆分，逐条执行。
+     * 说明：本项目 schema.sql 只包含普通 DDL（没有存储过程/触发器），
+     * 因此按分号拆分是安全的；MySQL 驱动默认不允许一次执行多条语句。
+     */
+    private static void executeSqlScript(Connection connection, String resource) throws Exception {
+        StringBuilder script = new StringBuilder();
+        try (Reader reader = new InputStreamReader(
+                DatabaseInitializer.class.getResourceAsStream(resource),
+                StandardCharsets.UTF_8)) {
+            if (reader == null) {
+                throw new IllegalStateException("找不到数据库脚本: " + resource);
+            }
+            char[] buffer = new char[4096];
+            int len;
+            while ((len = reader.read(buffer)) != -1) {
+                script.append(buffer, 0, len);
+            }
+        }
+
+        // 去掉以 -- 开头的行注释和空行
+        StringBuilder cleaned = new StringBuilder();
+        for (String line : script.toString().split("\\R")) {
+            String trimmed = line.trim();
+            if (trimmed.isEmpty() || trimmed.startsWith("--")) {
+                continue;
+            }
+            cleaned.append(line).append('\n');
+        }
+
+        // 按分号拆分并逐条执行
+        for (String sql : cleaned.toString().split(";")) {
+            String statement = sql.trim();
+            if (statement.isEmpty()) {
+                continue;
+            }
+            try (Statement st = connection.createStatement()) {
+                st.execute(statement);
+            }
         }
     }
 

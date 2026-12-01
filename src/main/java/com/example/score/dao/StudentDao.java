@@ -193,7 +193,7 @@ public class StudentDao {
     public List<StudentSummary> findSummariesByClass(int classId) {
         String sql = "SELECT " + SUMMARY_COLUMNS + SUMMARY_FROM
                 + "WHERE s.class_id = ? " + SUMMARY_GROUP
-                + "ORDER BY average_score DESC NULLS LAST, s.student_no";
+                + "ORDER BY average_score IS NULL, average_score DESC, s.student_no";
         List<StudentSummary> result = new ArrayList<>();
         try (Connection connection = Database.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql)) {

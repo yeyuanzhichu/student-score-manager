@@ -1,7 +1,7 @@
 package com.example.score.util;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpSession;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
 import com.example.score.model.AuthUser;
 
 public final class WebUtil {
